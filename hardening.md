@@ -41,7 +41,26 @@ _Framework-specific notes - contributions welcome._
 
 ## NVIDIA Triton
 
-_Framework-specific notes - contributions welcome._
+These checks cover Triton's OpenAI-compatible frontend. The CLI syntax and
+endpoint groups were checked against Triton 2.63.0, 2.68.0, and 2.75.0.
+
+- [ ] Restrict inference and model management with separate header values.
+  Set both shell variables to your deployment's values and append these
+  arguments when starting the frontend.
+
+  ```bash
+  --openai-restricted-api inference x-inference-key "${TRITON_INFERENCE_KEY:?}" \
+  --openai-restricted-api model-repository x-admin-key "${TRITON_ADMIN_KEY:?}"
+  ```
+
+- [ ] For each inference route you serve, check that a valid request without
+  the inference header returns HTTP 401 and succeeds with the matching
+  header. The `inference` group covers chat completions, text completions,
+  and embeddings. Check that the inference header alone gets HTTP 401 on
+  `GET /v1/models` and that the admin header can list models.
+  [Triton 2.75.0 endpoint groups](https://github.com/triton-inference-server/server/blob/v2.75.0/python/openai/openai_frontend/frontend/fastapi/middleware/api_restriction.py#L35-L48)
+  · [Restriction header comparison and tests](https://github.com/triton-inference-server/server/pull/8788)
+  · [Authentication and access control](vulnerability-classes.md#6-authentication-and-access-control)
 
 ## lmdeploy
 

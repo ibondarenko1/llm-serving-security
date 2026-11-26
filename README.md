@@ -45,6 +45,19 @@ and grows by contribution - see [CONTRIBUTING.md](CONTRIBUTING.md). Every entry
 should be verifiable against an upstream advisory; if a row is stale or wrong,
 open an issue.
 
+## Upstream contributions
+
+I reported CVE-2026-73560 in vLLM and wrote the MiMo-V2-Omni media-loading
+fix included in v0.26.0. [Advisory](https://github.com/advisories/GHSA-4hhp-h66f-j5j7)
+· [Merged fix](https://github.com/vllm-project/vllm/pull/43117)
+· [Release](https://github.com/vllm-project/vllm/releases/tag/v0.26.0)
+
+I also reported CVE-2026-46517 in LMDeploy. The project's advisory lists
+0.13.0 as the first patched release. [LMDeploy advisory](https://github.com/advisories/GHSA-9xq9-36w5-q796)
+
+My Triton OpenAI frontend patch proposes a constant-time restriction header
+comparison and includes eight middleware test cases. [Triton PR #8788](https://github.com/triton-inference-server/server/pull/8788)
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
